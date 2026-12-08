@@ -118,8 +118,11 @@ func (terminal *terminal) buffer(line, keys string, cursor int) string {
 func (terminal *terminal) close() {
 	_ = unix.Kill(-terminal.process.Process.Pid, unix.SIGTERM)
 	_ = terminal.master.Close()
-	done := make(chan error, 1)
-	go func() { done <- terminal.process.Wait() }()
+	done := make(chan struct{})
+	go func() {
+		_ = terminal.process.Wait()
+		close(done)
+	}()
 	select {
 	case <-done:
 	case <-time.After(2 * time.Second):

@@ -1,7 +1,6 @@
 package cli
 
 import (
-	"encoding"
 	"os"
 	"time"
 
@@ -91,35 +90,6 @@ func (this *CommandRequirement[O]) WithComplex128MapFlag(name string, configure 
 	return this.WithFlag(newConfiguredFlag(codec.NewComplex128Map(), name, configure...))
 }
 
-func (this *CommandRequirement[O]) WithMarshallerMapFlag[T encoding.TextMarshaler, TP interface {
-	*T
-	encoding.TextUnmarshaler
-}](name string, configure ...func(*FlagRequirement[map[string]T, map[string]string])) *CommandRequirement[O] {
-	return this.WithFlag(newConfiguredFlag(codec.NewMarshallerMap[T, TP](), name, configure...))
-}
-
-func (this *CommandRequirement[O]) WithMarshallerPMapFlag[T interface {
-	encoding.TextMarshaler
-	encoding.TextUnmarshaler
-}](name string, factory func() T, configure ...func(*FlagRequirement[map[string]T, map[string]string])) *CommandRequirement[O] {
-	return this.WithFlag(newConfiguredFlagFactory(marshallerPointerMapFactory(factory), name, configure...))
-}
-
-func (this *CommandRequirement[O]) WithValueMapFlag[T any, TP interface {
-	*T
-	codec.Value
-}](name string, configure ...func(*FlagRequirement[map[string]T, map[string][]string])) *CommandRequirement[O] {
-	return this.WithFlag(newConfiguredFlagFactory(func() (codec.Codec[map[string]T, map[string][]string], error) {
-		return codec.NewValueMap[T, TP]()
-	}, name, configure...))
-}
-
-func (this *CommandRequirement[O]) WithValuePMapFlag[T codec.Value](name string, factory func() T, configure ...func(*FlagRequirement[map[string]T, map[string][]string])) *CommandRequirement[O] {
-	return this.WithFlag(newConfiguredFlagFactory(func() (codec.Codec[map[string]T, map[string][]string], error) {
-		return codec.NewValuePMap(factory)
-	}, name, configure...))
-}
-
 func (this *CommandRequirement[O]) WithFileMapFlag(name string, configure ...func(*FlagRequirement[map[string]*os.File, map[string]codec.FileRequirement])) *CommandRequirement[O] {
 	return this.WithFlag(newConfiguredFlag(codec.NewMap[string](codec.NewFile()), name, configure...))
 }
@@ -204,35 +174,6 @@ func (this *CommandRequirement[O]) WithComplex64MapArgument(name string, configu
 
 func (this *CommandRequirement[O]) WithComplex128MapArgument(name string, configure ...func(*ArgumentRequirement[map[string]complex128, map[string]complex128])) *CommandRequirement[O] {
 	return this.WithArgument(newConfiguredArgument(codec.NewComplex128Map(), name, configure...))
-}
-
-func (this *CommandRequirement[O]) WithMarshallerMapArgument[T encoding.TextMarshaler, TP interface {
-	*T
-	encoding.TextUnmarshaler
-}](name string, configure ...func(*ArgumentRequirement[map[string]T, map[string]string])) *CommandRequirement[O] {
-	return this.WithArgument(newConfiguredArgument(codec.NewMarshallerMap[T, TP](), name, configure...))
-}
-
-func (this *CommandRequirement[O]) WithMarshallerPMapArgument[T interface {
-	encoding.TextMarshaler
-	encoding.TextUnmarshaler
-}](name string, factory func() T, configure ...func(*ArgumentRequirement[map[string]T, map[string]string])) *CommandRequirement[O] {
-	return this.WithArgument(newConfiguredArgumentFactory(marshallerPointerMapFactory(factory), name, configure...))
-}
-
-func (this *CommandRequirement[O]) WithValueMapArgument[T any, TP interface {
-	*T
-	codec.Value
-}](name string, configure ...func(*ArgumentRequirement[map[string]T, map[string][]string])) *CommandRequirement[O] {
-	return this.WithArgument(newConfiguredArgumentFactory(func() (codec.Codec[map[string]T, map[string][]string], error) {
-		return codec.NewValueMap[T, TP]()
-	}, name, configure...))
-}
-
-func (this *CommandRequirement[O]) WithValuePMapArgument[T codec.Value](name string, factory func() T, configure ...func(*ArgumentRequirement[map[string]T, map[string][]string])) *CommandRequirement[O] {
-	return this.WithArgument(newConfiguredArgumentFactory(func() (codec.Codec[map[string]T, map[string][]string], error) {
-		return codec.NewValuePMap(factory)
-	}, name, configure...))
 }
 
 func (this *CommandRequirement[O]) WithFileMapArgument(name string, configure ...func(*ArgumentRequirement[map[string]*os.File, map[string]codec.FileRequirement])) *CommandRequirement[O] {

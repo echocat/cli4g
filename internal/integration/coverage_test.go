@@ -50,9 +50,9 @@ func exportExampleCoverage(t *testing.T, root, directory, profile string) {
 func TestExampleCoverageAcrossPrograms(t *testing.T) {
 	directory := t.TempDir()
 	for name, contents := range map[string]string{
-		"go.mod":                  "module github.com/echocat/cli4g\n\ngo 1.27.0\n",
-		"_examples/first/go.mod":  "module github.com/echocat/cli4g/_examples/first\n\ngo 1.27.0\n\nrequire github.com/echocat/cli4g v0.0.0\nreplace github.com/echocat/cli4g => ../..\n",
-		"_examples/second/go.mod": "module github.com/echocat/cli4g/_examples/second\n\ngo 1.27.0\n\nrequire github.com/echocat/cli4g v0.0.0\nreplace github.com/echocat/cli4g => ../..\n",
+		"go.mod":                  "module github.com/echocat/cli4g\n\ngo 1.26.0\n",
+		"_examples/first/go.mod":  "module github.com/echocat/cli4g/_examples/first\n\ngo 1.26.0\n\nrequire github.com/echocat/cli4g v0.0.0\nreplace github.com/echocat/cli4g => ../..\n",
+		"_examples/second/go.mod": "module github.com/echocat/cli4g/_examples/second\n\ngo 1.26.0\n\nrequire github.com/echocat/cli4g v0.0.0\nreplace github.com/echocat/cli4g => ../..\n",
 		"shared/branches.go": `package shared
 func Choose(success bool) int {
  if success {

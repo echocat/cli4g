@@ -1,6 +1,6 @@
 module github.com/echocat/cli4g/_examples/builder-fields
 
-go 1.27.0
+go 1.26.0
 
 replace github.com/echocat/cli4g => ../..
 

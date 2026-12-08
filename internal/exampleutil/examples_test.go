@@ -11,8 +11,8 @@ func TestRootModuleLineEndings(t *testing.T) {
 		name   string
 		module string
 	}{
-		{"LF", "module github.com/echocat/cli4g\n\ngo 1.27.0\n"},
-		{"CRLF", "module github.com/echocat/cli4g\r\n\r\ngo 1.27.0\r\n"},
+		{"LF", "module github.com/echocat/cli4g\n\ngo 1.26.0\n"},
+		{"CRLF", "module github.com/echocat/cli4g\r\n\r\ngo 1.26.0\r\n"},
 		{"no final newline", "module github.com/echocat/cli4g"},
 	} {
 		t.Run(test.name, func(t *testing.T) {

@@ -9,7 +9,7 @@ environment values, automatic help, shell completion, and invocation-owned resou
 
 ## Install
 
-Go **1.27.0+** is required.
+Go **1.26.0+** is required.
 
 ```shell
 go get github.com/echocat/cli4g

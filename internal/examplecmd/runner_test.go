@@ -18,7 +18,7 @@ import (
 func TestTemporaryRunners(t *testing.T) {
 	directory := t.TempDir()
 	for name, contents := range map[string]string{
-		"go.mod": "module runnerfixture\n\ngo 1.27.0\n",
+		"go.mod": "module runnerfixture\n\ngo 1.26.0\n",
 		"main.go": `package main
 import ("encoding/json"; "os"; "strconv")
 func main() {

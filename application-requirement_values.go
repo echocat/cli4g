@@ -1,3 +1,5 @@
+//go:build go1.27
+
 package cli
 
 import "github.com/echocat/cli4g/codec"
@@ -67,5 +69,35 @@ func (this *ApplicationRequirement[O]) WithValueSliceArgument[T any, TP interfac
 func (this *ApplicationRequirement[O]) WithValuePSliceArgument[T codec.Value](name string, factory func() T, configure ...func(*ArgumentRequirement[[]T, [][]string])) *ApplicationRequirement[O] {
 	return this.WithArgument(newConfiguredArgumentFactory(func() (codec.Codec[[]T, [][]string], error) {
 		return codec.NewValuePSlice(factory)
+	}, name, configure...))
+}
+
+func (this *ApplicationRequirement[O]) WithValueMapFlag[T any, TP interface {
+	*T
+	codec.Value
+}](name string, configure ...func(*FlagRequirement[map[string]T, map[string][]string])) *ApplicationRequirement[O] {
+	return this.WithFlag(newConfiguredFlagFactory(func() (codec.Codec[map[string]T, map[string][]string], error) {
+		return codec.NewValueMap[T, TP]()
+	}, name, configure...))
+}
+
+func (this *ApplicationRequirement[O]) WithValuePMapFlag[T codec.Value](name string, factory func() T, configure ...func(*FlagRequirement[map[string]T, map[string][]string])) *ApplicationRequirement[O] {
+	return this.WithFlag(newConfiguredFlagFactory(func() (codec.Codec[map[string]T, map[string][]string], error) {
+		return codec.NewValuePMap(factory)
+	}, name, configure...))
+}
+
+func (this *ApplicationRequirement[O]) WithValueMapArgument[T any, TP interface {
+	*T
+	codec.Value
+}](name string, configure ...func(*ArgumentRequirement[map[string]T, map[string][]string])) *ApplicationRequirement[O] {
+	return this.WithArgument(newConfiguredArgumentFactory(func() (codec.Codec[map[string]T, map[string][]string], error) {
+		return codec.NewValueMap[T, TP]()
+	}, name, configure...))
+}
+
+func (this *ApplicationRequirement[O]) WithValuePMapArgument[T codec.Value](name string, factory func() T, configure ...func(*ArgumentRequirement[map[string]T, map[string][]string])) *ApplicationRequirement[O] {
+	return this.WithArgument(newConfiguredArgumentFactory(func() (codec.Codec[map[string]T, map[string][]string], error) {
+		return codec.NewValuePMap(factory)
 	}, name, configure...))
 }

@@ -71,10 +71,15 @@ jobs:
       matrix:
         go:
           - version: '1.27.0'
-            mise-env: ci-minimum
+            mise-env: ci-go127
           - version: stable
             mise-env: ci-stable
         os: [ ubuntu-latest, macos-26-intel, windows-latest ]
+        include:
+          - go:
+              version: '1.26.0'
+              mise-env: ci-minimum
+            os: ubuntu-latest
     runs-on: ${{ matrix.os }}
     env:
       MISE_ENV: ${{ matrix.go.mise-env }}

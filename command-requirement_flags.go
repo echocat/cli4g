@@ -1,7 +1,6 @@
 package cli
 
 import (
-	"encoding"
 	"time"
 
 	"github.com/echocat/cli4g/codec"
@@ -93,25 +92,6 @@ func (this *CommandRequirement[O]) WithComplex128Flag(name string, configure ...
 	return this.WithFlag(newConfiguredFlag(codec.NewComplex128(), name, configure...))
 }
 
-func (this *CommandRequirement[O]) WithMarshallerFlag[
-	T encoding.TextMarshaler,
-	TP interface {
-		*T
-		encoding.TextUnmarshaler
-	},
-](name string, configure ...func(*FlagRequirement[T, string])) *CommandRequirement[O] {
-	return this.WithFlag(newConfiguredFlag(codec.NewMarshaller[T, TP](), name, configure...))
-}
-
-func (this *CommandRequirement[O]) WithMarshallerPFlag[
-	T interface {
-		encoding.TextMarshaler
-		encoding.TextUnmarshaler
-	},
-](name string, factory func() T, configure ...func(*FlagRequirement[T, string])) *CommandRequirement[O] {
-	return this.WithFlag(newConfiguredFlagFactory(marshallerPointerFactory(factory), name, configure...))
-}
-
 // WithBoolSliceFlag adds a standard []bool flag. Slice helpers accept one value
 // per occurrence and retain the standard codec's aggregation/default semantics.
 func (this *CommandRequirement[O]) WithBoolSliceFlag(name string, configure ...func(*FlagRequirement[[]bool, []bool])) *CommandRequirement[O] {
@@ -196,23 +176,4 @@ func (this *CommandRequirement[O]) WithComplex64SliceFlag(name string, configure
 
 func (this *CommandRequirement[O]) WithComplex128SliceFlag(name string, configure ...func(*FlagRequirement[[]complex128, []complex128])) *CommandRequirement[O] {
 	return this.WithFlag(newConfiguredFlag(codec.NewComplex128Slice(), name, configure...))
-}
-
-func (this *CommandRequirement[O]) WithMarshallerSliceFlag[
-	T encoding.TextMarshaler,
-	TP interface {
-		*T
-		encoding.TextUnmarshaler
-	},
-](name string, configure ...func(*FlagRequirement[[]T, []string])) *CommandRequirement[O] {
-	return this.WithFlag(newConfiguredFlag(codec.NewMarshallerSlice[T, TP](), name, configure...))
-}
-
-func (this *CommandRequirement[O]) WithMarshallerPSliceFlag[
-	T interface {
-		encoding.TextMarshaler
-		encoding.TextUnmarshaler
-	},
-](name string, factory func() T, configure ...func(*FlagRequirement[[]T, []string])) *CommandRequirement[O] {
-	return this.WithFlag(newConfiguredFlagFactory(marshallerPointerSliceFactory(factory), name, configure...))
 }

@@ -33,7 +33,7 @@ func releaseFIFOOpen(t *testing.T, path string, result <-chan error) {
 	require.NoError(t, err)
 	defer func() { require.NoError(t, peer.Close()) }()
 	select {
-	case <-result:
+	case <-result: //nolint:errcheck // The caller reports the failure; cleanup only waits for completion.
 	case <-time.After(2 * time.Second):
 		t.Fatal("FIFO open did not return after peer was provided")
 	}

@@ -157,9 +157,9 @@ func TestRunArguments(t *testing.T) {
 func fixture(t *testing.T) string {
 	t.Helper()
 	root := t.TempDir()
-	writeFixture(t, root, "go.mod", "module github.com/echocat/cli4g\n\ngo 1.27.0\n\nrequire example.test/unused v0.0.0\n\nreplace example.test/unused => ./dependency\n")
+	writeFixture(t, root, "go.mod", "module github.com/echocat/cli4g\n\ngo 1.26.0\n\nrequire example.test/unused v0.0.0\n\nreplace example.test/unused => ./dependency\n")
 	writeFixture(t, root, "root.go", "package root\n")
-	writeFixture(t, root, "dependency/go.mod", "module example.test/unused\n\ngo 1.27.0\n")
+	writeFixture(t, root, "dependency/go.mod", "module example.test/unused\n\ngo 1.26.0\n")
 	writeFixture(t, root, "dependency/dependency.go", "package dependency\n")
 	for _, directory := range []string{"_benchmarks", "_examples/simple", "_examples/alpha"} {
 		parent := ".."
@@ -173,7 +173,7 @@ func fixture(t *testing.T) string {
 }
 
 func nestedModule(name, parent string) string {
-	return "module example.test/" + name + "\n\ngo 1.27.0\n\nrequire (\n github.com/echocat/cli4g v0.0.0\n example.test/unused v0.0.0 // indirect\n)\n\nreplace github.com/echocat/cli4g => " + parent + "\n\nreplace example.test/unused => " + parent + "/dependency\n"
+	return "module example.test/" + name + "\n\ngo 1.26.0\n\nrequire (\n github.com/echocat/cli4g v0.0.0\n example.test/unused v0.0.0 // indirect\n)\n\nreplace github.com/echocat/cli4g => " + parent + "\n\nreplace example.test/unused => " + parent + "/dependency\n"
 }
 
 func writeFixture(t *testing.T, root, name, contents string) {
