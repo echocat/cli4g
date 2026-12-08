@@ -231,7 +231,7 @@ func (v *inputUnmarshalValue) UnmarshalText(input []byte) error {
 
 func TestUnmarshalContentFailureIsInputDespiteResolvePhase(t *testing.T) {
 	app, err := NewSimpleApplication("app").
-		WithMarshallerFlag[inputUnmarshalValue]("value").
+		WithFlag(NewFlag(codec.NewMarshaller[inputUnmarshalValue](), "value")).
 		WithErrorHandlerEnabled(false).
 		Create()
 	require.NoError(t, err)
@@ -276,8 +276,10 @@ func TestResolvedValueErrorsUseContentRatherThanPhaseOrSource(t *testing.T) {
 			assert.ErrorIs(t, err, strconv.ErrSyntax)
 		})
 	}
+	valueCodec, err := codec.NewValue[operationalSetValue]()
+	require.NoError(t, err)
 	app, err := NewSimpleApplication("app").
-		WithValueFlag[operationalSetValue]("value").
+		WithFlag(NewFlag(valueCodec, "value")).
 		WithErrorHandlerEnabled(false).
 		Create()
 	require.NoError(t, err)

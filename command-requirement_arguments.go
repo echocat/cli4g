@@ -1,7 +1,6 @@
 package cli
 
 import (
-	"encoding"
 	"time"
 
 	"github.com/echocat/cli4g/codec"
@@ -94,25 +93,6 @@ func (this *CommandRequirement[O]) WithComplex128Argument(name string, configure
 	return this.WithArgument(newConfiguredArgument(codec.NewComplex128(), name, configure...))
 }
 
-func (this *CommandRequirement[O]) WithMarshallerArgument[
-	T encoding.TextMarshaler,
-	TP interface {
-		*T
-		encoding.TextUnmarshaler
-	},
-](name string, configure ...func(*ArgumentRequirement[T, string])) *CommandRequirement[O] {
-	return this.WithArgument(newConfiguredArgument(codec.NewMarshaller[T, TP](), name, configure...))
-}
-
-func (this *CommandRequirement[O]) WithMarshallerPArgument[
-	T interface {
-		encoding.TextMarshaler
-		encoding.TextUnmarshaler
-	},
-](name string, factory func() T, configure ...func(*ArgumentRequirement[T, string])) *CommandRequirement[O] {
-	return this.WithArgument(newConfiguredArgumentFactory(marshallerPointerFactory(factory), name, configure...))
-}
-
 // WithBoolSliceArgument adds a standard variadic []bool argument. Like all
 // standard slice arguments, it must be the final argument in its container.
 func (this *CommandRequirement[O]) WithBoolSliceArgument(name string, configure ...func(*ArgumentRequirement[[]bool, []bool])) *CommandRequirement[O] {
@@ -197,23 +177,4 @@ func (this *CommandRequirement[O]) WithComplex64SliceArgument(name string, confi
 
 func (this *CommandRequirement[O]) WithComplex128SliceArgument(name string, configure ...func(*ArgumentRequirement[[]complex128, []complex128])) *CommandRequirement[O] {
 	return this.WithArgument(newConfiguredArgument(codec.NewComplex128Slice(), name, configure...))
-}
-
-func (this *CommandRequirement[O]) WithMarshallerSliceArgument[
-	T encoding.TextMarshaler,
-	TP interface {
-		*T
-		encoding.TextUnmarshaler
-	},
-](name string, configure ...func(*ArgumentRequirement[[]T, []string])) *CommandRequirement[O] {
-	return this.WithArgument(newConfiguredArgument(codec.NewMarshallerSlice[T, TP](), name, configure...))
-}
-
-func (this *CommandRequirement[O]) WithMarshallerPSliceArgument[
-	T interface {
-		encoding.TextMarshaler
-		encoding.TextUnmarshaler
-	},
-](name string, factory func() T, configure ...func(*ArgumentRequirement[[]T, []string])) *CommandRequirement[O] {
-	return this.WithArgument(newConfiguredArgumentFactory(marshallerPointerSliceFactory(factory), name, configure...))
 }

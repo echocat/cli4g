@@ -55,6 +55,9 @@
 // codec.Value wins when both interfaces apply. Text defaults remain input strings,
 // and UnmarshalText runs only when resolving an invocation's fresh value.
 //
+// Generic WithMarshaller… and WithValue… builder methods require Go 1.27 or later.
+// On Go 1.26, use struct tags or explicit codecs with [NewFlag] and [NewArgument].
+//
 // The enum:"auto|always|never" tag restricts a string/string-based field to literal
 // choices and publishes them in help. It selects a field-local codec and cannot
 // be combined with type. For typed alternatives, descriptions, or custom parsing,

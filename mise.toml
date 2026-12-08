@@ -11,7 +11,7 @@ GOTOOLCHAIN = "local"
 
 [vars]
 go_stable = "latest"
-go_minimum = "1.27.0"
+go_minimum = "1.26.0"
 golangci_lint = "latest"
 actionlint = "latest"
 shellcheck = "latest"
@@ -218,7 +218,7 @@ depends = ["test:go:minimum --race", "test:go:code --race"]
 
 [tasks."test:go:minimum"]
 extends = "go_test"
-description = "Test all Go packages with Go 1.27.0"
+description = "Test all Go packages with Go 1.26.0"
 vars.go_test_command = "mise -E ci-minimum exec -- go test"
 
 [tasks.lint]
@@ -263,6 +263,7 @@ run = 'actionlint -pyflakes=""'
 description = "Regenerate all tool lockfiles for supported platforms"
 run = [
   "mise -E ci-minimum lock --jobs 1 --platform linux-x64,linux-arm64,macos-x64,macos-arm64,windows-x64",
+  "mise -E ci-go127 lock --jobs 1 --platform linux-x64,linux-arm64,macos-x64,macos-arm64,windows-x64",
   "mise -E ci-lint lock --jobs 1 --platform linux-x64,linux-arm64,macos-x64,macos-arm64,windows-x64",
   "mise -E ci-stable lock --jobs 1 --platform linux-x64,linux-arm64,macos-x64,macos-arm64,windows-x64",
   "mise lock --jobs 1 --platform linux-x64,linux-arm64,macos-x64,macos-arm64,windows-x64",
@@ -272,6 +273,7 @@ run = [
 description = "Update all tool lockfiles to releases at least seven days old"
 run = [
   "mise -E ci-minimum lock --jobs 1 --bump --minimum-release-age 7d --platform linux-x64,linux-arm64,macos-x64,macos-arm64,windows-x64",
+  "mise -E ci-go127 lock --jobs 1 --bump --minimum-release-age 7d --platform linux-x64,linux-arm64,macos-x64,macos-arm64,windows-x64",
   "mise -E ci-lint lock --jobs 1 --bump --minimum-release-age 7d --platform linux-x64,linux-arm64,macos-x64,macos-arm64,windows-x64",
   "mise -E ci-stable lock --jobs 1 --bump --minimum-release-age 7d --platform linux-x64,linux-arm64,macos-x64,macos-arm64,windows-x64",
   "mise lock --jobs 1 --bump --minimum-release-age 7d --platform linux-x64,linux-arm64,macos-x64,macos-arm64,windows-x64",

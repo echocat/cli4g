@@ -147,7 +147,7 @@ and the required diff. It does not silently repair or commit changes.
 ## CI
 
 - Go linting: Linux, macOS Intel, Windows.
-- Runtime tests: minimum/stable Go on each OS, including example binaries; macOS uses `macos-26-intel`.
+- Runtime tests: Go 1.26.0 only on `ubuntu-latest`; Go 1.27.0 and stable Go on each OS, including example binaries; macOS uses `macos-26-intel`.
 - Darwin ARM64: an additional cross-build in both macOS Go-version jobs; native ARM64 execution is outside this matrix.
 - Shell E2E: a required Linux job using rootless Podman and pinned Bash/Fish/Nushell/PowerShell/Zsh versions.
 - Shared checks: once on Linux; formats, module archives, workflows, example code,

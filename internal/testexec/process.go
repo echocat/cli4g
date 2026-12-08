@@ -136,7 +136,7 @@ func Run(ctx context.Context, executable string, args []string, options Options)
 			case output := <-errChannel:
 				result.Stderr = output.text
 				errChannel = nil
-			case <-waitChannel:
+			case <-waitChannel: //nolint:errcheck // Preserve the primary failure; cleanup only reaps the process.
 				result.Code = cmd.ProcessState.ExitCode()
 				waitChannel = nil
 			case <-cleanupCtx.Done():
