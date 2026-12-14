@@ -50,29 +50,12 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Set up rootless Podman
-        if: steps.update.outputs.changed == 'true'
-        uses: ./.github/actions/setup-rootless-podman
-
-      - name: Verify updates
-        if: steps.update.outputs.changed == 'true'
-        run: mise run check:full
-
-      - name: Verify environment lockfiles
-        if: steps.update.outputs.changed == 'true'
-        run: |
-          mise -E ci-minimum install --locked
-          mise -E ci-go127 install --locked
-          mise -E ci-lint install --locked
-          mise -E ci-stable install --locked
-
-      - name: Check diff
+      - name: Guard lockfile artifact paths
         if: steps.update.outputs.changed == 'true'
         shell: bash
         run: |
           set -euo pipefail
 
-          git diff --check
           for file in \
             mise.lock \
             mise.ci-minimum.lock \
@@ -120,7 +103,7 @@ jobs:
           name: mise-lockfiles
           path: ${{ runner.temp }}/mise-lockfiles
 
-      - name: Install updated lockfiles
+      - name: Copy updated lockfiles
         shell: bash
         env:
           ARTIFACT_DIR: ${{ runner.temp }}/mise-lockfiles
@@ -129,7 +112,7 @@ jobs:
           set -euo pipefail
 
           if [[ "$(git rev-parse HEAD)" != "$EXPECTED_COMMIT" ]]; then
-            echo "::error::Default branch moved after the lockfiles were verified."
+            echo "::error::Default branch moved after the lockfiles were generated."
             exit 1
           fi
 
@@ -157,13 +140,13 @@ jobs:
           base: ${{ github.event.repository.default_branch }}
           branch: automation/mise-dependencies
           delete-branch: true
-          draft: always-true
           commit-message: Update mise dependencies
           title: Update mise dependencies
           body: |
-            Updates mise tool lockfiles to releases that are at least seven days old.
+            Updates mise tool lockfiles to Go releases at least one day old
+            and other tool releases at least seven days old.
 
-            The full mise quality gate passed before this pull request was created.
-            Mark the pull request ready for review to run the full CI matrix.
+            The regular pull request CI checks these updates. If GitHub asks
+            for approval, select **Approve workflows to run** in the merge box.
           add-paths: |
             mise*.lock

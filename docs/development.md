@@ -162,5 +162,8 @@ This bounds simultaneous compiler and analysis work on the hosted runners.
 macOS lint additionally uses Go's soft heap budget `GOMEMLIMIT=4GiB`.
 
 Tool requests are in `mise.toml`; lockfiles select exact versions and checksums.
-The weekly dependency workflow verifies updates with `check:full` before opening
-a draft PR. Tool updates require releases at least seven days old.
+The weekly dependency workflow opens a PR without running tests itself. It
+accepts Go toolchain releases after one day and other tool releases after seven
+days. The Go versions pinned for compatibility tests are unchanged.
+The regular PR CI validates the updates, including the vulnerability scan.
+For automated PRs, a maintainer may need to select **Approve workflows to run**.
