@@ -141,6 +141,7 @@ func TestValueFactoryTraitErrorsAreReturnedByCreate(t *testing.T) {
 			var err error
 			require.NotPanics(t, func() { app, err = root.Create() })
 			assert.Nil(t, app)
+			require.ErrorIs(t, err, codec.ErrInvalid)
 			require.ErrorContains(t, err, "zero-instance traits")
 		})
 	}
