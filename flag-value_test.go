@@ -338,8 +338,14 @@ func (value *configuredBoolFlag) Set(text string) error {
 	}
 	return err
 }
-func (value *configuredBoolFlag) String() string   { return strconv.FormatBool(*value.Value) }
-func (value *configuredBoolFlag) IsBoolFlag() bool { return *value.Value }
+func (value *configuredBoolFlag) String() string { return strconv.FormatBool(*value.Value) }
+func (value *configuredBoolFlag) IsBoolFlag() bool {
+	if value.Value == nil {
+		// Use a Go panic here; a nil dereference can be fatal on Windows (golang/go#82978).
+		panic("bool flag value is not initialized")
+	}
+	return *value.Value
+}
 
 func TestFlagValueFactoryCanDeclareTraitsWhenZeroProbeIsNotUsable(t *testing.T) {
 	factories := 0
