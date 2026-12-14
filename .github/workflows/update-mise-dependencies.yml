@@ -106,7 +106,7 @@ jobs:
           name: mise-lockfiles
           path: ${{ runner.temp }}/mise-lockfiles
 
-      - name: Copy updated lockfiles
+      - name: Copy updated lockfiles and summarize version changes
         shell: bash
         env:
           ARTIFACT_DIR: ${{ runner.temp }}/mise-lockfiles
@@ -119,12 +119,14 @@ jobs:
             exit 1
           fi
 
-          for file in \
-            mise.lock \
-            mise.ci-minimum.lock \
-            mise.ci-go127.lock \
-            mise.ci-lint.lock \
-            mise.ci-stable.lock; do
+          lockfiles=(
+            mise.lock
+            mise.ci-minimum.lock
+            mise.ci-go127.lock
+            mise.ci-lint.lock
+            mise.ci-stable.lock
+          )
+          for file in "${lockfiles[@]}"; do
             source="${ARTIFACT_DIR}/${file}"
             if [[ ! -f "$source" || -L "$source" ]]; then
               echo "::error::Downloaded lockfile is not a regular file: $file"
@@ -136,6 +138,7 @@ jobs:
             fi
             install -m 0644 -- "$source" "$file"
           done
+          python3 .github/scripts/mise-update-summary.py "${lockfiles[@]}" > "$RUNNER_TEMP/mise-pr-body.md"
 
       - name: Create GitHub App token
         id: app-token
@@ -153,12 +156,9 @@ jobs:
           base: main
           branch: automation/mise-dependencies
           delete-branch: true
+          sign-commits: true
           commit-message: Update mise dependencies
           title: Update mise dependencies
-          body: |
-            Updates mise tool lockfiles to Go releases at least one day old
-            and other tool releases at least seven days old.
-
-            The regular pull request CI checks these updates.
+          body-path: ${{ runner.temp }}/mise-pr-body.md
           add-paths: |
             mise*.lock
