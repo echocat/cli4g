@@ -166,8 +166,9 @@ The weekly dependency workflow opens a PR without running tests itself. It
 accepts Go toolchain releases after one day and other tool releases after seven
 days. The Go versions pinned for compatibility tests are unchanged.
 The regular PR CI validates the updates, including the vulnerability scan.
-The workflow uses a GitHub App installation token to create and update PRs so
-GitHub starts PR CI without a manual approval step.
+The workflow uses a GitHub App installation token to sign commits and create
+or update PRs as the same bot, so GitHub starts PR CI without manual approval.
+The PR description lists the version changes in the lockfiles.
 
 The workflow runs only from `main`, including when started manually. Only the
 PR creation job uses the `mise-dependency-updates` environment; it does not
